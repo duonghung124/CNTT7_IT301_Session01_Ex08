@@ -3,15 +3,21 @@
 
 def total_pages(n_orders, size):
     # Số trang cần để hiển thị n_orders đơn, mỗi trang size đơn
-    return n_orders // size
+    return (n_orders + size - 1) // size
 
 
 def get_page(orders, page, size):
     # orders xếp từ cũ đến mới. Trả về list các đơn của trang page (tính từ 1), mỗi trang size đơn,
     # đơn mới nhất đứng trước. Trang không tồn tại thì trả về list rỗng.
-    newest_first = orders[::-1]
-    start = page * size
-    return newest_first[start:start + size]
+    n = len(orders)
+    if page < 1 or page > total_pages(n, size):
+        return []
+
+    start = n - 1 - (page - 1) * size
+    result = []
+    for i in range(start, max(-1, start - size), -1):
+        result.append(orders[i])
+    return result
 
 
 if __name__ == "__main__":
